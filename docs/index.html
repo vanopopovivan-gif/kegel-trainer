@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тазовое дно — Тренажёр Кегеля</title>
+<meta name="description" content="Офлайн-тренажёр упражнений для мышц тазового дна: каталог упражнений, программы на 4 и 8 недель, тренировка с таймером, прогресс.">
+<meta name="theme-color" content="#123f47">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Тазовое дно">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="26" height="26" aria-hidden="true">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="#0e3b43" stroke-width="2"/>
+        <path d="M13 25c2-8 4-11 7-11s5 3 7 11" fill="none" stroke="#0e3b43" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="20" cy="11" r="2.4" fill="#0e3b43"/>
+      </svg>
+    </span>
+    <div>
+      <div class="brand-name">Тазовое дно</div>
+      <div class="brand-sub">Тренажёр Кегеля</div>
+    </div>
+  </div>
+  <button id="themeBtn" class="chip" type="button" aria-label="Переключить тему">Тема</button>
+</header>
+
+<main id="main">
+
+  <!-- ПРОГРАММА -->
+  <section class="view active" id="view-program">
+    <div class="card">
+      <h2>Программа</h2>
+      <div class="seg" id="progSeg">
+        <button class="seg-btn" data-prog="p4" type="button">4 недели</button>
+        <button class="seg-btn" data-prog="p8" type="button">8 недель</button>
+      </div>
+      <p class="muted" id="progNote"></p>
+      <div class="row">
+        <div class="stat"><b id="progPct">0%</b><span>программы пройдено</span></div>
+        <div class="stat"><b id="progStreak">0</b><span>дней подряд</span></div>
+        <div class="stat"><b id="progTotal">0</b><span>всего тренировок</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Неделя</h2>
+      <div class="week-nav">
+        <button class="round" id="weekPrev" type="button" aria-label="Предыдущая неделя">‹</button>
+        <div class="week-label" id="weekLabel">Неделя 1</div>
+        <button class="round" id="weekNext" type="button" aria-label="Следующая неделя">›</button>
+      </div>
+      <p class="muted" id="weekTitle"></p>
+      <div id="dayList" class="day-list"></div>
+    </div>
+  </section>
+
+  <!-- ТРЕНИРОВКА -->
+  <section class="view" id="view-timer">
+    <div class="card timer-card" id="timerCard">
+      <div class="timer-head">
+        <div>
+          <div class="timer-ex" id="timerEx">Тренировка не выбрана</div>
+          <div class="timer-phase" id="timerPhase">Нажмите «Старт»</div>
+        </div>
+        <div class="timer-count" id="timerCount">--</div>
+      </div>
+      <div class="bar"><div class="bar-fill" id="timerBar"></div></div>
+      <div class="timer-meta">
+        <span id="timerRep">—</span>
+        <span id="timerTotal">—</span>
+      </div>
+      <div class="timer-btns">
+        <button class="big-btn" id="timerStart" type="button">Старт</button>
+        <button class="big-btn ghost" id="timerPause" type="button">Пауза</button>
+        <button class="big-btn ghost" id="timerNext" type="button">Далее</button>
+        <button class="big-btn danger" id="timerStop" type="button">Стоп</button>
+      </div>
+      <p class="muted small" id="timerHint">Тренировка идёт в фоне: держите экран включённым, звук и вибрация подскажут смену фазы.</p>
+    </div>
+
+    <div class="card">
+      <h2>Свободная тренировка</h2>
+      <p class="muted small">Выберите упражнение из каталога и запустите таймер без привязки к программе.</p>
+      <div id="quickList" class="quick-list"></div>
+    </div>
+  </section>
+
+  <!-- КАТАЛОГ -->
+  <section class="view" id="view-catalog">
+    <div class="card">
+      <h2>Каталог упражнений</h2>
+      <div class="seg" id="levelSeg">
+        <button class="seg-btn" data-level="все" type="button">Все</button>
+        <button class="seg-btn" data-level="новичок" type="button">Новичок</button>
+        <button class="seg-btn" data-level="средний" type="button">Средний</button>
+        <button class="seg-btn" data-level="продвинутый" type="button">Продвинутый</button>
+      </div>
+      <div id="catList"></div>
+    </div>
+  </section>
+
+  <!-- ПРОГРЕСС -->
+  <section class="view" id="view-progress">
+    <div class="card">
+      <h2>Прогресс</h2>
+      <div class="row">
+        <div class="stat"><b id="pgDone">0</b><span>завершено сессий</span></div>
+        <div class="stat"><b id="pgStreak">0</b><span>дней подряд</span></div>
+        <div class="stat"><b id="pgPct">0%</b><span>программы</span></div>
+      </div>
+      <div class="legend"><span class="lg lg0"></span>не выполнено <span class="lg lg1"></span>выполнено</div>
+      <div id="grid" class="grid"></div>
+      <p class="muted small" id="gridNote"></p>
+    </div>
+    <div class="card">
+      <h2>История</h2>
+      <div id="histList" class="hist-list"></div>
+      <div class="row-btns">
+        <button class="small-btn" id="expBtn" type="button">Экспорт JSON</button>
+        <button class="small-btn" id="impBtn" type="button">Импорт JSON</button>
+        <input type="file" id="impFile" accept="application/json,.json" hidden>
+      </div>
+      <p class="muted small">Файл экспорта содержит только ваши отметки и настройки. Никакие данные никуда не отправляются.</p>
+    </div>
+  </section>
+
+  <!-- ЕЩЁ -->
+  <section class="view" id="view-more">
+    <div class="card">
+      <h2>Справка: как делать</h2>
+      <div id="helpBody"></div>
+    </div>
+    <div class="card">
+      <h2>Настройки</h2>
+      <label class="row-set">Программа
+        <select id="setProg">
+          <option value="p4">4 недели (новичок)</option>
+          <option value="p8">8 недель (новичок → продвинутый)</option>
+        </select>
+      </label>
+      <label class="row-set">Текущий день недели
+        <select id="setDow"></select>
+      </label>
+      <label class="row-set">Темп
+        <select id="setTempo">
+          <option value="обычный">Обычный</option>
+          <option value="медленный">Медленный</option>
+          <option value="быстрый">Быстрый</option>
+        </select>
+      </label>
+      <label class="row-set">Звук
+        <input type="checkbox" id="setSound" class="switch">
+      </label>
+      <label class="row-set">Вибрация
+        <input type="checkbox" id="setVibe" class="switch">
+      </label>
+      <label class="row-set">Тёмная тема
+        <input type="checkbox" id="setDark" class="switch">
+      </label>
+      <div class="row-btns">
+        <button class="small-btn danger" id="resetBtn" type="button">Сбросить прогресс</button>
+      </div>
+      <p class="muted small">Приложение полностью офлайн: все отметки хранятся только в памяти телефона (localStorage) и никуда не отправляются.</p>
+      <p class="muted small" id="verLine"></p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button class="tab active" data-view="program" type="button"><span>Программа</span></button>
+  <button class="tab" data-view="timer" type="button"><span>Тренировка</span></button>
+  <button class="tab" data-view="catalog" type="button"><span>Каталог</span></button>
+  <button class="tab" data-view="progress" type="button"><span>Прогресс</span></button>
+  <button class="tab" data-view="more" type="button"><span>Ещё</span></button>
+</nav>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-box">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="row-btns">
+      <button class="small-btn" id="modalClose" type="button">Закрыть</button>
+      <button class="small-btn primary" id="modalOk" type="button">Понятно</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
