@@ -7,6 +7,7 @@
 const EXERCISES = [
   {
     id: 'relax',
+    img: 'img/relax.jpg',
     name: 'Полное расслабление и дыхание',
     level: 'новичок',
     muscle: 'мышцы тазового дна (расслабление)',
@@ -19,6 +20,7 @@ const EXERCISES = [
   },
   {
     id: 'basic',
+    img: 'img/basic.jpg',
     name: 'Медленное сжатие (длинное удержание)',
     level: 'новичок',
     muscle: 'm. pubococcygeus, m. puborectalis',
@@ -31,6 +33,7 @@ const EXERCISES = [
   },
   {
     id: 'fast',
+    img: 'img/fast.jpg',
     name: 'Быстрые сокращения',
     level: 'новичок',
     muscle: 'быстро-сокращающие волокна тазового дна',
@@ -43,6 +46,7 @@ const EXERCISES = [
   },
   {
     id: 'lift',
+    img: 'img/lift.jpg',
     name: '«Лифт» тазового дна',
     level: 'средний',
     muscle: 'глубокие порции тазовой диафрагмы (m. coccygeus, m. iliococcygeus)',
@@ -55,6 +59,7 @@ const EXERCISES = [
   },
   {
     id: 'bridge',
+    img: 'img/bridge.jpg',
     name: 'Мостик со сжатием',
     level: 'средний',
     muscle: 'тазовое дно + ягодичные мышцы (координация)',
@@ -67,6 +72,7 @@ const EXERCISES = [
   },
   {
     id: 'exhale',
+    img: 'img/exhale.jpg',
     name: 'Сжатие с выдохом',
     level: 'новичок',
     muscle: 'тазовое дно, синхронизация с дыханием',
@@ -79,6 +85,7 @@ const EXERCISES = [
   },
   {
     id: 'side',
+    img: 'img/side.jpg',
     name: 'Сжатие лёжа на боку',
     level: 'новичок',
     muscle: 'тазовое дно, боковая опора',
@@ -91,6 +98,7 @@ const EXERCISES = [
   },
   {
     id: 'knack',
+    img: 'img/knack.jpg',
     name: 'Кнак: сжатие перед нагрузкой',
     level: 'новичок',
     muscle: 'рефлекторная быстрая реакция тазового дна',
@@ -103,6 +111,7 @@ const EXERCISES = [
   },
   {
     id: 'standing',
+    img: 'img/standing.jpg',
     name: 'Удержание стоя',
     level: 'продвинутый',
     muscle: 'тазовое дно в вертикальной нагрузке',
@@ -115,6 +124,7 @@ const EXERCISES = [
   },
   {
     id: 'resisted',
+    img: 'img/resisted.jpg',
     name: 'Сжатие с сопротивлением (резинка)',
     level: 'продвинутый',
     muscle: 'тазовое дно, максимальная сила',
@@ -127,6 +137,7 @@ const EXERCISES = [
   },
   {
     id: 'stretch',
+    img: 'img/stretch.jpg',
     name: 'Растяжка тазового дна (позиция «happy baby»)',
     level: 'новичок',
     muscle: 'расслабление глубоких мышц, разгрузка промежности',

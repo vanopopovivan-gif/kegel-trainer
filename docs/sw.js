@@ -1,5 +1,5 @@
 /* Service worker: полностью офлайн-оболочка. Данные тренировок никуда не отправляются. */
-const CACHE = 'kegel-trainer-v1';
+const CACHE = 'kegel-trainer-v2';
 
 const SHELL = [
   './',
@@ -11,6 +11,17 @@ const SHELL = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
+  './img/relax.jpg',
+  './img/basic.jpg',
+  './img/fast.jpg',
+  './img/lift.jpg',
+  './img/bridge.jpg',
+  './img/exhale.jpg',
+  './img/side.jpg',
+  './img/knack.jpg',
+  './img/standing.jpg',
+  './img/resisted.jpg',
+  './img/stretch.jpg',
 ];
 
 self.addEventListener('install', (event) => {

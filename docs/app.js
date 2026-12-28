@@ -185,6 +185,15 @@
     var box = $('catList'); box.innerHTML = '';
     EXERCISES.filter(function (e) { return catLevel === 'все' || e.level === catLevel; }).forEach(function (e) {
       var c = el('div', 'ex-card');
+      if (e.img) {
+        var fig = el('figure', 'ex-fig');
+        var im = document.createElement('img');
+        im.src = e.img; im.alt = e.name; im.loading = 'lazy';
+        im.addEventListener('click', function () { showImg(e); });
+        fig.appendChild(im);
+        fig.appendChild(el('figcaption', 'ex-figcap', 'Как выполнять: ' + esc(e.name)));
+        c.appendChild(fig);
+      }
       var top = el('div', 'ex-top');
       top.appendChild(el('div', '', '<b>' + esc(e.name) + '</b>'));
       top.appendChild(el('span', 'badge', e.level));
@@ -215,12 +224,29 @@
     });
   }
 
+  /* ---------- Просмотр фото упражнения ---------- */
+  function showImg(e) {
+    var ov = el('div', 'lightbox');
+    var im = document.createElement('img');
+    im.src = e.img; im.alt = e.name;
+    var cap = el('div', 'lightbox-cap', '<b>' + esc(e.name) + '</b><br>' + esc(e.position) + '<br>' + esc(e.desc));
+    var cl = el('button', 'lightbox-close', '✕');
+    ov.appendChild(im); ov.appendChild(cap); ov.appendChild(cl);
+    document.body.appendChild(ov);
+    function close() { ov.remove(); document.removeEventListener('keydown', onKey); }
+    function onKey(ev) { if (ev.key === 'Escape') close(); }
+    cl.addEventListener('click', close);
+    ov.addEventListener('click', function (ev) { if (ev.target === ov) close(); });
+    document.addEventListener('keydown', onKey);
+  }
+
   /* ---------- Свободный запуск ---------- */
   function renderQuick() {
     var box = $('quickList'); box.innerHTML = '';
     EXERCISES.forEach(function (e) {
       var b = el('button', 'quick');
-      b.innerHTML = '<span>' + esc(e.name) + '<small>' + esc(e.level) + ' · ' + (e.squeeze ? 'сжатие ' + e.squeeze + ' с' : '') + (e.hold ? ' · ' + e.hold + ' с' : '') + ' · ' + e.sets + ' × ' + e.reps + '</small></span><span>▶</span>';
+      var thumb = e.img ? '<img class="quick-thumb" src="' + e.img + '" alt="">' : '';
+      b.innerHTML = thumb + '<span>' + esc(e.name) + '<small>' + esc(e.level) + ' · ' + (e.squeeze ? 'сжатие ' + e.squeeze + ' с' : '') + (e.hold ? ' · ' + e.hold + ' с' : '') + ' · ' + e.sets + ' × ' + e.reps + '</small></span><span>▶</span>';
       b.addEventListener('click', function () { startFreeExercise(e); });
       box.appendChild(b);
     });
@@ -239,15 +265,15 @@
       var rl = it.relax != null ? it.relax : b.relax;
       for (var s = 1; s <= it.sets; s++) {
         for (var r = 1; r <= it.reps; r++) {
-          if (sq > 0) steps.push({ phase: 'Сжатие', sec: Math.max(1, Math.round(sq * tf)), ex: b.name, set: s, sets: it.sets, rep: r, reps: it.reps });
-          if (hd > 0) steps.push({ phase: 'Удержание', sec: Math.max(1, Math.round(hd * tf)), ex: b.name, set: s, sets: it.sets, rep: r, reps: it.reps });
-          if (rl > 0) steps.push({ phase: 'Расслабление', sec: Math.max(1, Math.round(rl * tf)), ex: b.name, set: s, sets: it.sets, rep: r, reps: it.reps });
+          if (sq > 0) steps.push({ phase: 'Сжатие', sec: Math.max(1, Math.round(sq * tf)), ex: b.name, exId: b.id, set: s, sets: it.sets, rep: r, reps: it.reps });
+          if (hd > 0) steps.push({ phase: 'Удержание', sec: Math.max(1, Math.round(hd * tf)), ex: b.name, exId: b.id, set: s, sets: it.sets, rep: r, reps: it.reps });
+          if (rl > 0) steps.push({ phase: 'Расслабление', sec: Math.max(1, Math.round(rl * tf)), ex: b.name, exId: b.id, set: s, sets: it.sets, rep: r, reps: it.reps });
         }
-        if (s < it.sets) steps.push({ phase: 'Перерыв между подходами', sec: 15, ex: b.name, set: s + 1, sets: it.sets, rep: 0, reps: it.reps });
+        if (s < it.sets) steps.push({ phase: 'Перерыв между подходами', sec: 15, ex: b.name, exId: b.id, set: s + 1, sets: it.sets, rep: 0, reps: it.reps });
       }
       if (idx < items.length - 1) {
         var nb = ex(items[idx + 1].ex);
-        steps.push({ phase: 'Переход', sec: 4, ex: nb.name, set: 0, sets: 0, rep: 0, reps: 0 });
+        steps.push({ phase: 'Переход', sec: 4, ex: nb.name, exId: nb.id, set: 0, sets: 0, rep: 0, reps: 0 });
       }
     });
     return steps;
@@ -354,6 +380,12 @@
     if (!timer) return;
     var s = timer.steps[timer.i];
     $('timerEx').textContent = timer.title + ' — ' + s.ex;
+    var ti = $('timerImg');
+    if (ti) {
+      var e2 = s.exId ? ex(s.exId) : null;
+      if (e2 && e2.img) { ti.src = e2.img; ti.style.display = 'block'; }
+      else { ti.removeAttribute('src'); ti.style.display = 'none'; }
+    }
     $('timerPhase').textContent = s.phase;
     $('timerCount').textContent = s.sec;
     if (s.reps) $('timerRep').textContent = 'подход ' + s.set + '/' + s.sets + ' · повтор ' + s.rep + '/' + s.reps;
