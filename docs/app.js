@@ -319,6 +319,9 @@
     $('timerRep').textContent = '';
     $('timerTotal').textContent = 'шагов: ' + steps.length;
     updateTimerBar(0);
+    renderTimerStep();
+    $('timerPhase').textContent = 'Готово. Нажмите «Старт».';
+    $('timerRep').textContent = '';
   }
 
   function startRunning() {
